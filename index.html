@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pafta: NCZ, EPANET INP, GeoJSON, Shapefile ve KML görüntüleyici ve düzenleyici</title>
+    <meta name="description" content="Netcad NCZ dosyasını Netcad olmadan aç. EPANET INP, GeoJSON, Shapefile ve KML/KMZ dosyalarını tarayıcıda görüntüle, düzenle, başka biçime çevir. Ücretsiz, açık kaynak; dosyan bilgisayarından çıkmaz." />
+    <link rel="canonical" href="https://pafta.yesil.dev/" />
+    <link rel="alternate" hreflang="tr" href="https://pafta.yesil.dev/" />
+    <link rel="alternate" hreflang="en" href="https://pafta.yesil.dev/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://pafta.yesil.dev/en/" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b2747" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1c2b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pafta" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://pafta.yesil.dev/" />
+    <meta property="og:title" content="Pafta: NCZ, INP, GeoJSON, Shapefile ve KML'yi tarayıcıda aç ve düzenle" />
+    <meta property="og:description" content="Netcad NCZ dosyasını Netcad olmadan aç. Beş biçimi görüntüle, düzenle, birbirine çevir. Ücretsiz ve açık kaynak." />
+    <meta property="og:image" content="https://pafta.yesil.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://pafta.yesil.dev/#app",
+            "name": "Pafta",
+            "url": "https://pafta.yesil.dev/",
+            "applicationCategory": "DesignApplication",
+            "applicationSubCategory": "GIS and CAD file viewer and editor",
+            "operatingSystem": "Web tarayıcısı (Chrome, Edge, Firefox, Safari)",
+            "browserRequirements": "WebGL ve JavaScript gerekir",
+            "inLanguage": ["tr", "en"],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "softwareVersion": "0.1.0",
+            "description": "Netcad NCZ, EPANET INP, GeoJSON, Shapefile ve KML/KMZ dosyalarını tarayıcıda açan, düzenleyen ve dışa aktaran açık kaynak uygulama. Dosyalar kullanıcının cihazında işlenir.",
+            "featureList": [
+              "Netcad NCZ dosyalarını Netcad olmadan açma",
+              "EPANET INP şebekelerini harita üzerinde görüntüleme ve düzenleme",
+              "GeoJSON, Shapefile (zip), KML ve KMZ okuma",
+              "GeoJSON, EPANET INP, Shapefile, KML, DXF ve CSV olarak dışa aktarma",
+              "Köşe düzenleme, köşe ve kenar yakalama, sınırsız geri alma",
+              "TUREF/ITRF96, ED50 ve UTM koordinat sistemleri arasında dönüşüm",
+              "Öznitelik tablosu: sıralama, arama, toplu düzenleme"
+            ],
+            "author": { "@type": "Organization", "name": "yesil.dev", "url": "https://yesil.dev" },
+            "codeRepository": "https://github.com/kyesil/pafta"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://pafta.yesil.dev/#sss",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "NCZ dosyası Netcad olmadan nasıl açılır?",
+                "acceptedAnswer": { "@type": "Answer", "text": "NCZ dosyasını Pafta'nın açık olduğu tarayıcı penceresine sürükleyip bırakın. Pafta dosyadaki katmanları, çizgileri, noktaları ve yazıları okur ve harita üzerinde gösterir. Netcad kurulu olması ya da bir hesap açmanız gerekmez. Okuyucu Netcad 8 çizimleriyle denenmiştir; bloklar ve çoklu çizgi nesneleri henüz okunmaz." }
+              },
+              {
+                "@type": "Question",
+                "name": "NCZ dosyasını DXF, GeoJSON, KML ya da Shapefile'a nasıl çeviririm?",
+                "acceptedAnswer": { "@type": "Answer", "text": "NCZ dosyasını Pafta'da açın, Dışa aktar düğmesine basın ve biçimi seçin: GeoJSON, KML, Shapefile (zip), DXF ya da EPANET INP. Shapefile, DXF ve INP için çıktının koordinat sistemini de seçebilirsiniz. Pafta NCZ yazamaz; çizimi Netcad'e geri götürmek için DXF kullanılır." }
+              },
+              {
+                "@type": "Question",
+                "name": "EPANET INP dosyasını harita üzerinde nasıl görürüm?",
+                "acceptedAnswer": { "@type": "Answer", "text": "INP dosyasını Pafta'ya bırakın. Kavşaklar, borular, pompalar, vanalar, depolar ve kaynaklar ayrı katmanlar olarak açılır. INP dosyası koordinat sistemini içermediği için Pafta en olası sistemi seçer ve çizimi haritada gösterir; yanlış yerdeyse listeden başka bir sistem seçersiniz, harita hemen güncellenir." }
+              },
+              {
+                "@type": "Question",
+                "name": "Dosyalarım bir sunucuya yükleniyor mu?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Dosyalar tarayıcınızda okunur ve işlenir; Pafta'nın dosya alan bir sunucusu yoktur. Çalışmanız yalnızca kendi tarayıcınızın deposunda saklanır. İnternetten yalnızca altlık harita karoları indirilir." }
+              },
+              {
+                "@type": "Question",
+                "name": "Pafta hidrolik hesap yapar mı?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Pafta bir görüntüleme, düzenleme ve dönüştürme aracıdır. Basınç ve debi hesabı için dışa aktardığınız INP dosyasını EPANET, WaterGEMS ya da benzeri bir yazılımda çalıştırırsınız." }
+              },
+              {
+                "@type": "Question",
+                "name": "WaterGEMS ya da WaterCAD dosyası açılır mı?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Doğrudan açılmaz. WaterGEMS ve WaterCAD modeli EPANET INP ya da Shapefile olarak dışa aktarır; Pafta bu iki biçimi okur ve yazar." }
+              },
+              {
+                "@type": "Question",
+                "name": "Pafta ücretli mi?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Pafta ücretsizdir, reklam göstermez ve hesap istemez. Kaynak kodu GPL-3.0 lisansıyla GitHub'da yayımlanır." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/site/landing.ts"></script>
+  </head>
+  <body>
+    <a href="#icerik" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-signal focus:px-4 focus:py-2 focus:text-graphite">İçeriğe geç</a>
+
+    <header class="absolute inset-x-0 top-0 z-20 text-white">
+      <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="flex items-center gap-2.5" aria-label="Pafta ana sayfa">
+          <svg viewBox="0 0 32 32" class="h-8 w-8" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3.6" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" stroke="#fff" stroke-width="1.9"/><path d="M11.5 27.9V9.5h8.1l3 3v4.4l-3 3h-8.1" fill="none" stroke="#ffc531" stroke-width="2.4" stroke-linejoin="miter"/><circle cx="11.5" cy="19.9" r="2.4" fill="#0b2747" stroke="#ffc531" stroke-width="1.7"/></svg>
+          <span class="display text-[22px] font-bold">Pafta</span>
+        </a>
+        <nav class="flex items-center gap-1 text-[14.5px] sm:gap-2" aria-label="Sayfa">
+          <a href="#bicimler" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 md:block">Biçimler</a>
+          <a href="#duzenleme" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 md:block">Düzenleme</a>
+          <a href="#sss" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 md:block">Sorular</a>
+          <a href="https://github.com/kyesil/pafta" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 sm:block">GitHub</a>
+          <a href="/en/" lang="en" hreflang="en" class="rounded-lg px-3 py-2 hover:bg-white/10">English</a>
+          <a href="/app/" class="rounded-lg bg-signal px-4 py-2 font-semibold text-graphite hover:brightness-105">Uygulamayı aç</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="icerik">
+      <!-- The hero is the product's own sample network on a drawing sheet, and a drop target. -->
+      <section class="sheet grid-ozalit text-white" data-drop>
+        <img class="network" src="/hero-network.svg" alt="" width="1400" height="900" />
+        <div class="mx-auto grid min-h-[min(92vh,860px)] max-w-[1240px] content-center gap-10 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+          <div>
+            <h1 class="display text-[clamp(2.5rem,6.2vw,4.75rem)] font-extrabold leading-[0.98]">NCZ dosyasını Netcad olmadan aç, düzelt, geri ver.</h1>
+            <p class="mt-6 max-w-[54ch] text-[clamp(1.05rem,1.6vw,1.25rem)] leading-relaxed text-white/85">
+              Pafta; Netcad NCZ, EPANET INP, GeoJSON, Shapefile ve KML dosyalarını tarayıcıda açan bir görüntüleyici ve düzenleyici. Kurulum ve hesap yok. Dosya bilgisayarından çıkmaz.
+            </p>
+            <div class="mt-9 flex flex-wrap items-center gap-3">
+              <label class="cursor-pointer rounded-xl bg-signal px-6 py-3.5 text-[16px] font-semibold text-graphite hover:brightness-105 focus-within:outline focus-within:outline-2 focus-within:outline-white">
+                Dosya seç
+                <input type="file" data-file multiple class="sr-only" accept=".ncz,.inp,.geojson,.json,.zip,.shp,.kml,.kmz" />
+              </label>
+              <a href="/app/?ornek=1" class="rounded-xl border border-white/45 px-6 py-3.5 text-[16px] font-medium hover:bg-white/10">Örnek şebekeyle dene</a>
+            </div>
+            <p class="mt-4 max-w-[62ch] text-[14px] leading-relaxed text-white/85">NCZ'den çizgi, nokta, yazı ve katmanlar okunur; blok, çoklu çizgi, tarama ve öznitelik tabloları okunmaz. NCZ yazılamaz, Netcad'e dönüş DXF iledir.</p>
+            <p class="mt-2 text-[14px] text-white/65">Ya da dosyayı bu sayfanın herhangi bir yerine sürükleyip bırak.</p>
+          </div>
+
+          <dl class="antet self-end justify-self-end max-lg:justify-self-start" aria-label="Çizim bilgileri">
+            <dt>Okur</dt><dd>NCZ, INP, GeoJSON, Shapefile, KML, KMZ</dd>
+            <dt>Yazar</dt><dd>GeoJSON, INP, Shapefile, KML, DXF, CSV</dd>
+            <dt>Koordinat</dt><dd>TUREF / ITRF96, ED50, UTM, WGS 84</dd>
+            <dt>Çizim</dt><dd>Örnek Kasaba içme suyu şebekesi, 419 hat</dd>
+            <dt>Lisans</dt><dd>GPL-3.0, açık kaynak</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Three jobs people come with -->
+      <section class="mx-auto max-w-[1240px] px-5 py-20 sm:px-8" aria-labelledby="isler">
+        <h2 id="isler" class="display max-w-[20ch] text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Elindeki dosyayla ne yapman gerekiyorsa.</h2>
+        <div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-3">
+          <article>
+            <h3 class="text-[19px] font-semibold">Belediyeden NCZ geldi, Netcad lisansın yok</h3>
+            <p class="mt-3 leading-relaxed text-mute">Dosyayı bırak; katmanlar, hatlar, noktalar ve yazılar haritada açılır. Borunun yanına yazılmış "110 PVC" gibi etiketler en yakın hatta çap ve malzeme özniteliği olarak taşınır.</p>
+          </article>
+          <article>
+            <h3 class="text-[19px] font-semibold">EPANET modelin haritada yanlış yerde</h3>
+            <p class="mt-3 leading-relaxed text-mute">INP dosyası koordinat sistemini söylemez. Pafta şebekeyi haritaya koyar, sen sokaklara bakıp doğru dilimi seçersin. Düğümü sürüklediğinde bağlı borular da gelir; sonra yeniden INP olarak çıkarırsın.</p>
+          </article>
+          <article>
+            <h3 class="text-[19px] font-semibold">Bir biçim lazım, elinde başkası var</h3>
+            <p class="mt-3 leading-relaxed text-mute">Shapefile'ı KML'ye, NCZ'yi DXF ya da GeoJSON'a, KML'yi Shapefile'a çevir. Çıktının koordinat sistemini seçersin; taşınamayan bilgiyi indirmeden önce görürsün.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Format matrix -->
+      <section id="bicimler" class="border-y border-line bg-sheet" aria-labelledby="bicimler-baslik">
+        <div class="mx-auto max-w-[1240px] px-5 py-20 sm:px-8">
+          <h2 id="bicimler-baslik" class="display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Hangi biçim, ne kadar?</h2>
+          <p class="prose-measure mt-4 text-[17px] leading-relaxed text-mute">Her biçimde neyin okunduğunu ve neyin okunmadığını açıkça yazıyoruz. Bir dosyayı açmadan önce ne bekleyeceğini bil.</p>
+          <div class="mt-10 overflow-x-auto">
+            <table class="matrix w-full min-w-[760px] border-collapse text-[15px]">
+              <thead>
+                <tr><th scope="col">Biçim</th><th scope="col">Açar</th><th scope="col">Yazar</th><th scope="col">Okunanlar</th><th scope="col">Bilmen gereken</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="font-semibold">Netcad NCZ <span class="font-normal text-mute">.ncz</span></th>
+                  <td>Evet</td><td>Hayır</td>
+                  <td>Katmanlar, çizgiler, kotlu noktalar, yazılar, koordinat sistemi</td>
+                  <td>Biçim yayımlanmış değil; Netcad 8 dosyalarından çözüldü. Blok ve çoklu çizgi nesneleri okunmaz. Geri dönüş için DXF kullanılır.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-semibold">EPANET INP <span class="font-normal text-mute">.inp</span></th>
+                  <td>Evet</td><td>Evet</td>
+                  <td>Kavşak, kaynak, depo, boru, pompa, vana ve köşe noktaları</td>
+                  <td>Desenler, eğriler ve kontroller olduğu gibi korunur ve çıktıya aynen yazılır. Hidrolik hesap yapılmaz.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-semibold">GeoJSON <span class="font-normal text-mute">.geojson .json</span></th>
+                  <td>Evet</td><td>Evet</td>
+                  <td>Bütün geometri türleri ve öznitelikler</td>
+                  <td>Çıktı her zaman WGS 84 enlem ve boylamdır.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-semibold">Shapefile <span class="font-normal text-mute">.zip</span></th>
+                  <td>Evet</td><td>Evet</td>
+                  <td>Nokta, çizgi, alan; .dbf öznitelikleri; .prj koordinat sistemi</td>
+                  <td>.shp, .dbf ve .prj tek bir zip içinde bırakılır. Çıktıda alan adları 10 karaktere kısalır.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-semibold">KML / KMZ <span class="font-normal text-mute">.kml .kmz</span></th>
+                  <td>Evet</td><td>KML</td>
+                  <td>Yer işaretleri, yollar, alanlar; klasörler katman olur</td>
+                  <td>Çıktı her zaman WGS 84'tür. Simge ve resimler taşınmaz.</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="font-semibold">DXF <span class="font-normal text-mute">.dxf</span></th>
+                  <td>Hayır</td><td>Evet</td>
+                  <td>—</td>
+                  <td>Netcad ve AutoCAD'in açtığı R12 uyumlu çıktı. Katmanları ve yazıları taşır, öznitelik taşımaz.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editing -->
+      <section id="duzenleme" class="mx-auto max-w-[1240px] px-5 py-20 sm:px-8" aria-labelledby="duzenleme-baslik">
+        <div class="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <h2 id="duzenleme-baslik" class="display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Başka araçlarda canını sıkan şeyler düşünülerek yapıldı.</h2>
+            <p class="mt-5 text-[17px] leading-relaxed text-mute">Yapmadan önce harita düzenleyicilerinin ve şebeke yazılımlarının kullanıcı şikâyetlerini okuduk. En çok tekrar edenler: yakalama yok, geri alma güvenilmez, büyük dosyada donuyor, koordinat sistemi bilmece.</p>
+          </div>
+          <dl class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <div>
+              <dt class="text-[17px] font-semibold">Köşelere ve kenarlara yakalar</dt>
+              <dd class="mt-2 leading-relaxed text-mute">Yeni hat mevcut bir düğüme tam oturur. Şebekede topoloji bozulmaz. Tek tuşla (S) kapatılır.</dd>
+            </div>
+            <div>
+              <dt class="text-[17px] font-semibold">Geri alma her zaman çalışır</dt>
+              <dd class="mt-2 leading-relaxed text-mute">Geometri, öznitelik, katman silme: hepsi Ctrl+Z ile geri gelir. Yüz adım geriye gidebilirsin.</dd>
+            </div>
+            <div>
+              <dt class="text-[17px] font-semibold">Koordinat sistemini haritada görerek seçersin</dt>
+              <dd class="mt-2 leading-relaxed text-mute">EPSG kodu ezberlemek yok. Dosya sistemini söylemiyorsa Pafta uyanları sıralar; sen çizimin doğru sokaklara oturduğunu görürsün.</dd>
+            </div>
+            <div>
+              <dt class="text-[17px] font-semibold">Bağlı uçlar birlikte taşınır</dt>
+              <dd class="mt-2 leading-relaxed text-mute">Bir düğümü ya da hattın ucunu sürüklediğinde aynı noktaya bağlı hatlar da gelir. Ayırmak istersen Alt tuşunu basılı tut.</dd>
+            </div>
+            <div>
+              <dt class="text-[17px] font-semibold">Büyük dosyada donmaz</dt>
+              <dd class="mt-2 leading-relaxed text-mute">Dosya ayrı bir iş parçacığında okunur, harita ekran kartıyla çizilir. Öznitelik tablosu yalnızca ekrandaki satırları oluşturur.</dd>
+            </div>
+            <div>
+              <dt class="text-[17px] font-semibold">Çalışman kaybolmaz</dt>
+              <dd class="mt-2 leading-relaxed text-mute">Her değişiklik tarayıcının deposuna kaydedilir. Sekmeyi kapatıp açtığında kaldığın yerden devam edersin.</dd>
+            </div>
+            <div>
+              <dt class="text-[17px] font-semibold">Öznitelik tablosu</dt>
+              <dd class="mt-2 leading-relaxed text-mute">Sırala, ara, hücreyi çift tıklayıp değiştir. Seçili satırlara aynı değeri bir kerede ver. Tabloyu CSV olarak indir.</dd>
+            </div>
+            <div>
+              <dt class="text-[17px] font-semibold">Alana göre renklendirme</dt>
+              <dd class="mt-2 leading-relaxed text-mute">Boruları çapa ya da malzemeye göre boya. Lejant kendiliğinden çıkar.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section class="grid-ozalit text-white" aria-labelledby="gizlilik-baslik">
+        <div class="mx-auto grid max-w-[1240px] gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2">
+          <h2 id="gizlilik-baslik" class="display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Şebeke verisi hassastır. Bu yüzden hiçbir yere gitmez.</h2>
+          <div class="space-y-4 text-[17px] leading-relaxed text-white/85">
+            <p>Pafta'nın dosya alan bir sunucusu yok. Dosya tarayıcında okunur, tarayıcında düzenlenir, tarayıcından indirilir. Hesap, çerez duvarı ve izleme kodu yok.</p>
+            <p>İnternetten yalnızca altlık harita karoları gelir. "Ozalit" altlığını seçersen o da gelmez. <a href="/gizlilik/" class="underline decoration-signal underline-offset-4 hover:text-signal">Gizlilik notunu oku.</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What it is not -->
+      <section class="mx-auto max-w-[1240px] px-5 py-20 sm:px-8" aria-labelledby="degil">
+        <h2 id="degil" class="display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Pafta'nın yapmadıkları</h2>
+        <ul class="prose-measure mt-8 space-y-4 text-[17px] leading-relaxed">
+          <li><strong>Hidrolik hesap yapmaz.</strong> <span class="text-mute">Basınç ve debi için INP çıktısını EPANET ya da WaterGEMS'te çalıştırırsın.</span></li>
+          <li><strong>NCZ yazmaz.</strong> <span class="text-mute">Netcad bu biçimi yayımlamıyor. Geri dönüş yolu DXF.</span></li>
+          <li><strong>NCZ'nin her nesnesini okumaz.</strong> <span class="text-mute">Çizgi, nokta ve yazıları okur; blok, çoklu çizgi ve öznitelik tablolarını okumaz. Okunan çizimi asıl dosyayla karşılaştır.</span></li>
+          <li><strong>QGIS'in yerini tutmaz.</strong> <span class="text-mute">Mekânsal analiz, raster ve baskı düzeni yok. Hızlı bakmak, düzeltmek ve çevirmek için.</span></li>
+        </ul>
+      </section>
+
+      <!-- FAQ -->
+      <section id="sss" class="border-t border-line bg-sheet" aria-labelledby="sss-baslik">
+        <div class="mx-auto max-w-[860px] px-5 py-20 sm:px-8">
+          <h2 id="sss-baslik" class="display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Sık sorulanlar</h2>
+          <div class="mt-8 divide-y divide-line border-y border-line">
+            <details class="py-5" open>
+              <summary class="text-[18px] font-semibold">NCZ dosyası Netcad olmadan nasıl açılır?</summary>
+              <p class="mt-3 leading-relaxed text-mute">NCZ dosyasını Pafta'nın açık olduğu tarayıcı penceresine sürükleyip bırakın. Pafta dosyadaki katmanları, çizgileri, noktaları ve yazıları okur ve harita üzerinde gösterir. Netcad kurulu olması ya da bir hesap açmanız gerekmez. Okuyucu Netcad 8 çizimleriyle denenmiştir; bloklar ve çoklu çizgi nesneleri henüz okunmaz.</p>
+            </details>
+            <details class="py-5">
+              <summary class="text-[18px] font-semibold">NCZ dosyasını DXF, GeoJSON, KML ya da Shapefile'a nasıl çeviririm?</summary>
+              <p class="mt-3 leading-relaxed text-mute">NCZ dosyasını Pafta'da açın, Dışa aktar düğmesine basın ve biçimi seçin: GeoJSON, KML, Shapefile (zip), DXF ya da EPANET INP. Shapefile, DXF ve INP için çıktının koordinat sistemini de seçebilirsiniz. Pafta NCZ yazamaz; çizimi Netcad'e geri götürmek için DXF kullanılır.</p>
+            </details>
+            <details class="py-5">
+              <summary class="text-[18px] font-semibold">EPANET INP dosyasını harita üzerinde nasıl görürüm?</summary>
+              <p class="mt-3 leading-relaxed text-mute">INP dosyasını Pafta'ya bırakın. Kavşaklar, borular, pompalar, vanalar, depolar ve kaynaklar ayrı katmanlar olarak açılır. INP dosyası koordinat sistemini içermediği için Pafta en olası sistemi seçer ve çizimi haritada gösterir; yanlış yerdeyse listeden başka bir sistem seçersiniz, harita hemen güncellenir.</p>
+            </details>
+            <details class="py-5">
+              <summary class="text-[18px] font-semibold">Dosyalarım bir sunucuya yükleniyor mu?</summary>
+              <p class="mt-3 leading-relaxed text-mute">Hayır. Dosyalar tarayıcınızda okunur ve işlenir; Pafta'nın dosya alan bir sunucusu yoktur. Çalışmanız yalnızca kendi tarayıcınızın deposunda saklanır. İnternetten yalnızca altlık harita karoları indirilir.</p>
+            </details>
+            <details class="py-5">
+              <summary class="text-[18px] font-semibold">Pafta hidrolik hesap yapar mı?</summary>
+              <p class="mt-3 leading-relaxed text-mute">Hayır. Pafta bir görüntüleme, düzenleme ve dönüştürme aracıdır. Basınç ve debi hesabı için dışa aktardığınız INP dosyasını EPANET, WaterGEMS ya da benzeri bir yazılımda çalıştırırsınız.</p>
+            </details>
+            <details class="py-5">
+              <summary class="text-[18px] font-semibold">WaterGEMS ya da WaterCAD dosyası açılır mı?</summary>
+              <p class="mt-3 leading-relaxed text-mute">Doğrudan açılmaz. WaterGEMS ve WaterCAD modeli EPANET INP ya da Shapefile olarak dışa aktarır; Pafta bu iki biçimi okur ve yazar.</p>
+            </details>
+            <details class="py-5">
+              <summary class="text-[18px] font-semibold">Pafta ücretli mi?</summary>
+              <p class="mt-3 leading-relaxed text-mute">Hayır. Pafta ücretsizdir, reklam göstermez ve hesap istemez. Kaynak kodu GPL-3.0 lisansıyla GitHub'da yayımlanır.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open source and support -->
+      <section class="mx-auto max-w-[1240px] px-5 py-20 sm:px-8" aria-labelledby="acik">
+        <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div>
+            <h2 id="acik" class="display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Açık kaynak, GPL-3.0.</h2>
+            <p class="prose-measure mt-5 text-[17px] leading-relaxed text-mute">Kodu okuyabilir, kendi sunucunda çalıştırabilir, değiştirip paylaşabilirsin. NCZ okuyucusunun bir dosyanı yanlış ya da eksik açtığını görürsen GitHub'da bildir; biçim belgesiz olduğu için her örnek dosya okuyucuyu iyileştirir.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 lg:justify-end">
+            <a href="https://github.com/kyesil/pafta" class="rounded-xl border border-ink/25 px-5 py-3 font-medium hover:bg-sheet">GitHub'da kaynak kodu</a>
+            <a href="/donate?from=site" class="rounded-xl bg-action px-5 py-3 font-semibold text-white hover:bg-action-hover">Projeye destek ol</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line bg-sheet">
+      <div class="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-8 text-[14.5px] text-mute sm:px-8">
+        <p>Pafta 0.1.0. Geliştiren <a href="https://yesil.dev" class="underline underline-offset-2 hover:text-ink">yesil.dev</a>. Netcad ile bir bağı yoktur.</p>
+        <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Alt bağlantılar">
+          <a href="/app/" class="hover:text-ink">Uygulama</a>
+          <a href="/gizlilik/" class="hover:text-ink">Gizlilik</a>
+          <a href="https://github.com/kyesil/pafta/blob/main/LICENSE" class="hover:text-ink">Lisans</a>
+          <a href="https://github.com/kyesil/pafta/issues/new" class="hover:text-ink">Hata bildir</a>
+          <a href="/donate?from=site" class="hover:text-ink">Destek ol</a>
+          <a href="/en/" lang="en" hreflang="en" class="hover:text-ink">English</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

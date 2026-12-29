@@ -1,0 +1,45 @@
+{
+  "name": "pafta",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/copy-worker.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-worker.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@tmcw/togeojson": "^7.1.4",
+    "fflate": "^0.8.4",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.96.0",
+    "maplibre-gl": "^6.23.1",
+    "proj4": "^2.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shpjs": "^6.2.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^20",
+    "@types/proj4": "^2.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/shpjs": "^3.4.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "license": "GPL-3.0-or-later",
+  "type": "module"
+}

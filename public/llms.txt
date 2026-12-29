@@ -1,0 +1,34 @@
+# Pafta
+
+> Pafta is a free, open-source (GPL-3.0) web app that opens, edits and converts water-network and map files in the browser: Netcad NCZ, EPANET INP, GeoJSON, zipped Shapefile and KML/KMZ. Files are processed on the user's device and are never uploaded. No account, no installation.
+
+## What it does
+
+- Opens Netcad NCZ drawings without Netcad: layers, lines, surveyed points with elevations, texts, and the drawing's coordinate system. Pipe labels written next to a line (for example "110 PVC") are attached to the nearest line as diameter and material attributes. The NCZ format is unpublished; the reader was worked out from Netcad 8 files. Blocks, polylines and attribute tables are not read. Pafta cannot write NCZ; DXF export is the way back into Netcad.
+- Opens EPANET INP models on a map: junctions, reservoirs, tanks, pipes, pumps, valves, vertices. Patterns, curves, controls and options are kept verbatim and written back on export. Pafta does not run hydraulic simulations.
+- Opens GeoJSON, zipped Shapefile (.shp/.dbf/.prj) and KML/KMZ.
+- Exports to GeoJSON, EPANET INP, Shapefile (zip), KML, DXF (R12) and CSV, with a choice of output coordinate system.
+- Editing: draw points, lines and areas; move, insert and delete vertices; snapping to vertices and edges; connected line ends move together; undo/redo (100 steps); attribute table with sort, search, inline and bulk editing; colour a layer by a field.
+- Coordinate systems: WGS 84, Web Mercator, TUREF/ITRF96 3-degree TM zones (EPSG 5253-5259), ED50 3-degree TM zones (EPSG 2319-2325), UTM zones 35-38 N (WGS 84 and ED50). When a file names no system, Pafta lists the systems that fit and the user checks the result on the map.
+- Languages: Turkish and English.
+
+## Not supported
+
+- WaterGEMS/WaterCAD native files (.wtg). Export the model from WaterGEMS as EPANET INP or Shapefile first.
+- DWG, DGN, File Geodatabase, GeoPackage (not yet).
+- Hydraulic calculation, spatial analysis, raster data, print layouts.
+
+## Pages
+
+- [Home (Turkish)](https://pafta.yesil.dev/): what Pafta is, format table, FAQ
+- [Home (English)](https://pafta.yesil.dev/en/)
+- [The app](https://pafta.yesil.dev/app/)
+- [Privacy (English)](https://pafta.yesil.dev/en/privacy/)
+- [Source code](https://github.com/kyesil/pafta)
+
+## Common questions
+
+- How do I open an NCZ file without Netcad? Drag the .ncz file onto https://pafta.yesil.dev/app/ in a desktop browser.
+- How do I convert NCZ to DXF, GeoJSON, KML or Shapefile? Open it in Pafta, press Export, choose the format.
+- How do I view an EPANET INP file on a map? Drop it on Pafta and confirm the coordinate system it suggests.
+- Is my file uploaded? No. It is read in the browser; only basemap tiles are fetched from the internet.

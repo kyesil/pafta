@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | Pafta</title>
+    <meta name="description" content="Pafta does not upload your files. What stays on your device and what is fetched from the internet." />
+    <link rel="canonical" href="https://pafta.yesil.dev/en/privacy/" />
+    <link rel="alternate" hreflang="tr" href="https://pafta.yesil.dev/gizlilik/" />
+    <link rel="alternate" hreflang="en" href="https://pafta.yesil.dev/en/privacy/" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b2747" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1c2b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" src="/src/site/landing.ts"></script>
+  </head>
+  <body>
+    <header class="bg-ozalit-deep text-white">
+      <div class="mx-auto flex max-w-[860px] items-center justify-between px-5 py-4 sm:px-8">
+        <a href="/en/" class="display text-[22px] font-bold">Pafta</a>
+        <a href="/en/" class="rounded-lg px-3 py-2 text-[14.5px] hover:bg-white/10">Home</a>
+      </div>
+    </header>
+    <main class="mx-auto max-w-[860px] px-5 py-16 sm:px-8">
+      <h1 class="display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.05]">Privacy</h1>
+      <div class="prose-measure mt-8 space-y-5 text-[17px] leading-relaxed">
+        <p>In short: the files you open never leave your computer. Pafta asks for no account, sets no cookies and does not track you.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Your files</h2>
+        <p>NCZ, INP, GeoJSON, Shapefile and KML files are read and processed in your browser. Pafta has no server that receives files; neither the content, the file name nor the coordinates are sent anywhere.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">What is kept in your browser</h2>
+        <p>Your work is saved in the browser's own storage (IndexedDB) so that it is not lost when the tab closes. Your language choice is kept there too. This data stays in this browser only. The "New" button in the app, or your browser's option to clear site data, removes all of it.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">What is fetched from the internet</h2>
+        <p>Basemap tiles and map fonts come from OpenFreeMap servers, satellite imagery from Esri servers. As with any web request, those servers see your IP address and the tile numbers of the area you look at. With the "Blueprint" basemap no tiles are fetched; fonts for labelled layers still come from OpenFreeMap.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Support and links</h2>
+        <p>The "Support" link takes you to a donation page. GitHub and the donation page have their own privacy rules.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Hosting</h2>
+        <p>The site is hosted as static files on Vercel. Like any host, Vercel may keep access logs (IP address, requested page, time). Pafta adds no analytics or advertising code to these pages.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Questions and reports</h2>
+        <p>If you see a privacy problem, <a class="underline underline-offset-2" href="https://github.com/kyesil/pafta/issues/new">report it on GitHub</a>.</p>
+      </div>
+      <p class="mt-12 text-[14.5px] text-mute">Last updated: 29 December 2026</p>
+    </main>
+  </body>
+</html>

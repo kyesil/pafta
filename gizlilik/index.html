@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gizlilik | Pafta</title>
+    <meta name="description" content="Pafta dosyalarını sunucuya yüklemez. Hangi verinin nerede kaldığı ve internetten neyin indirildiği." />
+    <link rel="canonical" href="https://pafta.yesil.dev/gizlilik/" />
+    <link rel="alternate" hreflang="tr" href="https://pafta.yesil.dev/gizlilik/" />
+    <link rel="alternate" hreflang="en" href="https://pafta.yesil.dev/en/privacy/" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0b2747" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1c2b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" src="/src/site/landing.ts"></script>
+  </head>
+  <body>
+    <header class="bg-ozalit-deep text-white">
+      <div class="mx-auto flex max-w-[860px] items-center justify-between px-5 py-4 sm:px-8">
+        <a href="/" class="display text-[22px] font-bold">Pafta</a>
+        <a href="/" class="rounded-lg px-3 py-2 text-[14.5px] hover:bg-white/10">Ana sayfa</a>
+      </div>
+    </header>
+    <main class="mx-auto max-w-[860px] px-5 py-16 sm:px-8">
+      <h1 class="display text-[clamp(2rem,4.5vw,3rem)] font-bold leading-[1.05]">Gizlilik</h1>
+      <div class="prose-measure mt-8 space-y-5 text-[17px] leading-relaxed">
+        <p>Kısa hali: açtığın dosyalar bilgisayarından çıkmaz. Pafta hesap istemez, çerez kullanmaz, seni izlemez.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Dosyaların</h2>
+        <p>NCZ, INP, GeoJSON, Shapefile ve KML dosyaları tarayıcında okunur ve işlenir. Pafta'nın dosya alan bir sunucusu yoktur; içerik, dosya adı ya da koordinatlar hiçbir yere gönderilmez.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Tarayıcında saklananlar</h2>
+        <p>Çalışman, sekmeyi kapatınca kaybolmasın diye tarayıcının kendi deposuna (IndexedDB) kaydedilir. Dil seçimin de orada durur. Bu veriler yalnızca bu tarayıcıda kalır. Uygulamadaki "Yeni" düğmesi ya da tarayıcının site verilerini temizleme seçeneği hepsini siler.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">İnternetten indirilenler</h2>
+        <p>Altlık harita karoları ve harita yazı tipleri OpenFreeMap sunucularından, uydu görüntüsü Esri sunucularından gelir. Bu sunucular her web isteğinde olduğu gibi IP adresini ve baktığın bölgenin karo numaralarını görür. "Ozalit" altlığını seçersen karo indirilmez; etiketli katmanların yazı tipi yine OpenFreeMap'ten gelir.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Destek ve bağlantılar</h2>
+        <p>"Destek ol" bağlantısı seni bağış sayfasına yönlendirir. GitHub ve bağış sayfası kendi gizlilik kurallarına tabidir.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Barındırma</h2>
+        <p>Site statik dosyalar olarak Vercel üzerinde barındırılır. Vercel her barındırıcı gibi erişim kayıtları (IP adresi, istenen sayfa, zaman) tutabilir. Pafta bu sayfalara analiz ya da reklam kodu eklemez.</p>
+        <h2 class="display pt-4 text-[24px] font-bold">Soru ve bildirim</h2>
+        <p>Gizlilikle ilgili bir sorun görürsen <a class="underline underline-offset-2" href="https://github.com/kyesil/pafta/issues/new">GitHub üzerinden bildir</a>.</p>
+      </div>
+      <p class="mt-12 text-[14.5px] text-mute">Son güncelleme: 29 Aralık 2026</p>
+    </main>
+  </body>
+</html>

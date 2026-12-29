@@ -1,0 +1,23 @@
+# Pafta: everything on this site is public and may be read, indexed and cited.
+User-agent: *
+Allow: /
+
+# AI assistants and answer engines are welcome to read and quote these pages.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://pafta.yesil.dev/sitemap.xml

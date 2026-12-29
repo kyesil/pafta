@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+
+@source "../../index.html";
+@source "../../en";
+@source "../../gizlilik";
+@source "../../app";
+@source "..";
+
+/*
+ * Pafta takes its look from the blueprint (ozalit) and the survey sheet:
+ * blueprint blue, drafting-paper white, the yellow of a survey marker.
+ */
+@theme {
+  --color-ozalit: #123a6b;
+  --color-ozalit-deep: #0b2747;
+  --color-ozalit-soft: #1d4f8c;
+  --color-ink: #0e2a3b;
+  --color-paper: #f5f7f2;
+  --color-sheet: #ffffff;
+  --color-line: #d5dedc;
+  --color-mute: #5d6f78;
+  --color-water: #1470d6;
+  --color-signal: #ffc531;
+  --color-rust: #c4402a;
+  --color-leaf: #1f9d7a;
+
+  /* The same in both themes: writing on blueprint blue, writing on yellow, the error toast. */
+  --color-chalk: #f5f7f2;
+  --color-graphite: #0e2a3b;
+  --color-alert: #c4402a;
+  /* Blue as a button, blue as writing or outline, and the small dark notes over the map. */
+  --color-action: #123a6b;
+  --color-action-hover: #1d4f8c;
+  --color-blueprint: #123a6b;
+  --color-note: #0e2a3b;
+  /* Warnings: worth reading, nothing broken. Yellow is left to the brand and to snapping. */
+  --color-caution: #f8efe3;
+  --color-caution-line: #dfc3a0;
+  --color-caution-ink: #7a420f;
+  /* What is selected, on the map and in the table. */
+  --color-select: #0092b3;
+
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Instrument Sans Variable", ui-sans-serif, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --scroll-thumb: #b9c6c8;
+}
+
+/* Dark follows the system. Blueprint surfaces (ozalit*) and the yellow keep their colours. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --scroll-thumb: #3f5c71;
+    --color-ink: #e6eff4;
+    --color-paper: #0b1c2b;
+    --color-sheet: #12293c;
+    --color-line: #2b465a;
+    --color-mute: #9ab0be;
+    --color-water: #6cb0f5;
+    --color-rust: #f58a74;
+    --color-leaf: #3fc49b;
+    --color-action: #2a68b3;
+    --color-action-hover: #3474c2;
+    --color-blueprint: #9cc4f0;
+    --color-note: #24465f;
+    --color-caution: #35291d;
+    --color-caution-line: #74573a;
+    --color-caution-ink: #f0c89c;
+    --color-select: #35cdec;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* In a layer, so that a field whose frame shows the focus can turn its own outline off. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-water);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-water) 30%, transparent);
+}
+
+input,
+textarea {
+  caret-color: var(--color-water);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+/* The fine grid of drafting paper, behind the hero sheet and the empty app. */
+.grid-ozalit {
+  background-color: var(--color-ozalit);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
