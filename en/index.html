@@ -100,6 +100,18 @@
         ]
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "Pafta product film",
+        "description": "From opening an NCZ to a printed sheet, shown on the app's own screens. The film is in Turkish.",
+        "thumbnailUrl": "https://pafta.yesil.dev/film/pafta-film-poster.jpg",
+        "contentUrl": "https://pafta.yesil.dev/film/pafta-film.mp4",
+        "uploadDate": "2026-12-30",
+        "duration": "PT3M"
+      }
+    </script>
     <script type="module" src="/src/site/landing.ts"></script>
   </head>
   <body>
@@ -112,6 +124,7 @@
           <span class="display text-[22px] font-bold">Pafta</span>
         </a>
         <nav class="flex items-center gap-1 text-[14.5px] sm:gap-2" aria-label="Page">
+          <a href="#film" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 lg:block">Film</a>
           <a href="#formats" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 md:block">Formats</a>
           <a href="#editing" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 md:block">Editing</a>
           <a href="#faq" class="hidden rounded-lg px-3 py-2 hover:bg-white/10 md:block">FAQ</a>
@@ -150,6 +163,29 @@
             <dt>Drawing</dt><dd>Sample Town drinking-water network, 419 lines</dd>
             <dt>License</dt><dd>GPL-3.0, open source</dd>
           </dl>
+        </div>
+      </section>
+
+      <!-- The film and its vertical cut. The column ratio (256:81) makes a 16:9 and a 9:16 frame the same height. -->
+      <section id="film" class="border-b border-line bg-sheet" aria-labelledby="film-heading">
+        <div class="mx-auto max-w-[1240px] px-5 py-20 sm:px-8">
+          <h2 id="film-heading" class="display text-[clamp(1.9rem,3.6vw,2.9rem)] font-bold leading-[1.05]">Pafta in three minutes.</h2>
+          <p class="prose-measure mt-4 text-[17px] leading-relaxed text-mute">From opening an NCZ to a printed sheet, shown on the app's own screens. The film is in Turkish.</p>
+          <div class="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,256fr)_minmax(0,81fr)]">
+            <figure>
+              <video class="block aspect-video h-auto w-full rounded-lg border border-line object-cover" controls playsinline preload="none" poster="/film/pafta-film-poster.jpg" width="1280" height="720" aria-label="Pafta product film, 3 minutes">
+                <source src="/film/pafta-film.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="mt-3 text-[14.5px] text-mute">Film, 3 min</figcaption>
+            </figure>
+            <figure class="mx-auto w-full max-w-[320px] lg:max-w-none">
+              <video class="block aspect-[9/16] h-auto w-full rounded-lg border border-line object-cover" controls playsinline preload="none" poster="/film/pafta-reel-poster.jpg" width="720" height="1280" aria-label="Pafta short video, 1 minute">
+                <source src="/film/pafta-reel.mp4" type="video/mp4" />
+              </video>
+              <figcaption class="mt-3 text-[14.5px] text-mute">Short video, 1 min</figcaption>
+            </figure>
+          </div>
+          <p class="mt-8 text-[14px] leading-relaxed text-mute">Map data © <a href="https://www.openstreetmap.org/copyright" class="underline underline-offset-2 hover:text-ink">OpenStreetMap</a> contributors (ODbL). Satellite imagery: Esri, Maxar. Music and some sound effects generated with ElevenLabs. The network in the film is sample data.</p>
         </div>
       </section>
 
